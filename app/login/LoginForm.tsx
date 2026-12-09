@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
 import { API_URL } from "@/lib/admin";
 
 export default function LoginForm() {
@@ -12,6 +12,7 @@ export default function LoginForm() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [mostrarContrasena, setMostrarContrasena] = useState(false);
   const [error, setError] = useState(
     motivo === "sesion"
       ? "Tu sesión expiró o no es válida. Inicia sesión nuevamente."
@@ -189,14 +190,32 @@ export default function LoginForm() {
                 />
                 <input
                   id="password"
-                  type="password"
+                  type={mostrarContrasena ? "text" : "password"}
                   autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-hueso-4 bg-white py-3 pl-10 pr-4 text-base text-tinta outline-none sm:text-body-md transition-colors focus:border-primary"
+                  className="w-full rounded-xl border border-hueso-4 bg-white py-3 pl-10 pr-12 text-base text-tinta outline-none sm:text-body-md transition-colors focus:border-primary"
                   placeholder="Ingresa tu contraseña"
                 />
+                <button
+                  type="button"
+                  onClick={() => setMostrarContrasena((visible) => !visible)}
+                  aria-label={
+                    mostrarContrasena ? "Ocultar contraseña" : "Mostrar contraseña"
+                  }
+                  aria-pressed={mostrarContrasena}
+                  title={
+                    mostrarContrasena ? "Ocultar contraseña" : "Mostrar contraseña"
+                  }
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-tinta-3 transition-colors hover:bg-hueso-2 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                >
+                  {mostrarContrasena ? (
+                    <EyeOff aria-hidden className="h-4 w-4" />
+                  ) : (
+                    <Eye aria-hidden className="h-4 w-4" />
+                  )}
+                </button>
               </div>
             </div>
 
