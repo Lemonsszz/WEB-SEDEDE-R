@@ -115,7 +115,7 @@ export default function Footer() {
           </div>
                     <nav className="flex flex-wrap items-center gap-space-xs text-foot-sm text-white/45 md:gap-space-sm">
             <Link href="/terminos-de-uso" className="transition-colors hover:text-white">
-              T?rminos y condiciones
+              Términos y condiciones
             </Link>
             <span className="hidden text-white/25 md:inline">|</span>
             {/* <Link href="/transparencia-institucional" className="transition-colors hover:text-white">

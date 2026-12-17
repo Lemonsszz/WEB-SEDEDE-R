@@ -7,9 +7,9 @@ import CtaVinculacion from "@/components/sedede/CtaVinculacion";
 import { metadatos } from "@/lib/seo";
 
 export const metadata = metadatos({
-  titulo: "La instituci?n",
+  titulo: "La institución",
   descripcion:
-    "Misi?n, visi?n, pilares, organigrama, complejos deportivos, marco normativo y programa de vinculaci?n del Servicio Departamental de Deportes de Oruro.",
+    "Misión, visión, pilares, organigrama, complejos deportivos, marco normativo y programa de vinculación del Servicio Departamental de Deportes de Oruro.",
   ruta: "/sedede",
 });
 
